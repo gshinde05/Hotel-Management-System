@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Special</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        .menu {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+        .menu h1 {
+            text-align: center;
+        }
+        .categories {
+            list-style-type: none;
+            padding: 0;
+        }
+        .categories li {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+        .categories li:hover {
+            background-color: #f0f0f0;
+        }
+        .categories li.active {
+            font-weight: bold;
+            color: #ff4500;
+        }
+        
+    
+        .dishes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .dish {
+            flex: 1 0 45%;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .dish img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .dish h3 {
+            margin: 10px 0;
+        }
+        .dish p {
+            margin: 5px 0;
+        }
+        .add-button {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .add-button:hover {
+            background-color: #ff6347;
+        }
+        .total {
+            text-align: right;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>  
+        <div class="container">
+            <h1>Food Delivery Service</h1>
+            <nav>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="menucard.html">Menu</a></li>
+                    <li><a href="#">Admin</a></li>
+                </ul>
+            </nav>
+        </div> 
+    </header>
+    
+<br><br>
+<div class="menu">
+    <h1>Menu</h1>
+    <div class="searchbar" align="center" width="700px" height="50px">
+        <input type="text" id="search" placeholder="Search dishes...">
+    </div>
+    <br><br>
+    <div class="dishes">
+        <div class="dish">
+            <img src="masala-dosa.jpg" alt="Masala Dosa with Sambar & Chatnee">
+            <h3>Masala dosa with chutnee</h3>
+            <p>25.00</p>
+            <button class="add-button" onclick="addToCart(16)">ADD +</button>
+        </div>
+        <div class="dish">
+            <img src="puri-sabji.jpg" alt="Puri Sabji">
+            <h3>Puri Sabji</h3>
+            <p>30.00</p>
+            <button class="add-button" onclick="addToCart(14)">ADD +</button>
+        </div>
+        <div class="dish">
+            <img src="poha.jpg" alt="Poha">
+            <h3>Poha</h3>
+            <p>10.00</p>
+            <button class="add-button" onclick="addToCart(8)">ADD +</button>
+        </div>
+        <div class="dish">
+            <img src="thali.jpg" alt="Omlet Salad">
+            <h3>Thali</h3>
+            <p>250.00</p>
+            <button class="add-button" onclick="addToCart(12)">ADD +</button>
+        </div>
+        <div class="dish">
+            <img src="bread-omlet.jpg" alt="Bread Omlet">
+            <h3>Bread Omlet</h3>
+            <p>£8.00 - £12.00</p>
+            <button class="add-button" onclick="addToCart(10)">ADD +</button>
+        </div>
+        <div class="dish">
+            <img src="milk-toast.jpg" alt="Milk Toast">
+            <h3>Milk Toast</h3>
+            <p>£12.00 £10.00</p>
+            <button class="add-button" onclick="addToCart(10)">ADD +</button>
+        </div>
+    </div>
+    <div class="total">
+        Total: £<span id="total">0.00</span>
+    </div>
+</div>
+
+<script>
+    let total = 0;
+
+    function addToCart(price) {
+        total += price;
+        document.getElementById('total').textContent = total.toFixed(2);
+    }
+
+    // Search functionality (optional)
+    document.getElementById('search').addEventListener('input', function() {
+        let filter = this.value.toLowerCase();
+        let dishes = document.querySelectorAll('.dish');
+        dishes.forEach(function(dish) {
+            let text = dish.textContent.toLowerCase();
+            dish.style.display = text.includes(filter) ? '' : 'none';
+        });
+    });
+</script>
+
+</body>
+</html>

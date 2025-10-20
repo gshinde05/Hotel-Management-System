@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Order App Menu</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Our Menu</h1>
+        <div class="categories">
+            <button class="category-btn" onclick="loadCategory('traditional')">Traditional Food</button>
+            <button class="category-btn" onclick="loadCategory('fastfood')">Fast Food</button>
+            <button class="category-btn" onclick="loadCategory('desserts')">Desserts</button>
+            <button class="category-btn" onclick="loadCategory('streetfood')">Street Food</button>
+        </div>
+        <div id="menu-items" class="menu-items"></div>
+    </div>
+    <script>
+      const express = require('express');
+const bodyParser = require('body-parser');
+const mongoose = require('mongoose');
+const cors = require('cors');
+
+const app = express();
+app.use(bodyParser.json());
+app.use(cors());
+
+mongoose.connect('mongodb://localhost:27017/foodorder', { useNewUrlParser: true, useUnifiedTopology: true });
+
+const orderSchema = new mongoose.Schema({
+    itemId: Number,
+    address: String,
+    paymentMethod: String
+});
+
+const Order = mongoose.model('Order', orderSchema);
+
+app.post('/order', async (req, res) => {
+    const { itemId, address, paymentMethod } = req.body;
+    const newOrder = new Order({ itemId, address, paymentMethod });
+    await newOrder.save();
+    res.status(201).send('Order placed successfully');
+});
+
+app.listen(3000, () => {
+    console.log('Server is running on port 3000');
+});
+
+    </script>
+</body>
+</html>

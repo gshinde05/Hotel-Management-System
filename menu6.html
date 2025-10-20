@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Menu</title>
+    <link rel="stylesheet" href="style6.css">
+</head>
+<body>
+    <div class="sidebar">
+        <a href="#" onclick="showMenu('starters')">Starters</a>
+        <a href="#" onclick="showMenu('traditional_food')">Traditional Food</a>
+        <a href="#" onclick="showMenu('street_food')">Street Food</a>
+        <a href="#" onclick="showMenu('dessert')">Dessert</a>
+    </div>
+    <div class="content">
+        <div id="starters" class="menu-card">
+            <h1>Starters</h1>
+            <ul>
+                <li>Spring Rolls - $5</li>
+                <li>Garlic Bread - $3</li>
+            </ul>
+            <button onclick="payNow()">Pay Now</button>
+        </div>
+        <div id="traditional_food" class="menu-card" style="display:none;">
+            <h1>Traditional Food</h1>
+            <ul>
+                <li>Pasta - $12</li>
+                <li>Pizza - $15</li>
+            </ul>
+            <button onclick="payNow()">Pay Now</button>
+        </div>
+        <div id="street_food" class="menu-card" style="display:none;">
+            <h1>Street Food</h1>
+            <ul>
+                <li>Tacos - $7</li>
+                <li>Burgers - $8</li>
+            </ul>
+            <button onclick="payNow()">Pay Now</button>
+        </div>
+        <div id="dessert" class="menu-card" style="display:none;">
+            <h1>Dessert</h1>
+            <ul>
+                <li>Ice Cream - $4</li>
+                <li>Cake - $6</li>
+            </ul>
+            <button onclick="payNow()">Pay Now</button>
+        </div>
+    </div>
+    <script>
+      function showMenu(category) {
+    // Hide all menu cards
+    const menuCards = document.querySelectorAll('.menu-card');
+    menuCards.forEach(card => card.style.display = 'none');
+
+    // Show the selected menu card
+    const selectedCard = document.getElementById(category);
+    if (selectedCard) {
+        selectedCard.style.display = 'block';
+    }
+}
+
+function payNow() {
+    alert("Proceed to payment.");
+}
+
+    </script>
+</body>
+</html>

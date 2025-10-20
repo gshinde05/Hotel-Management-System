@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Order App Menu</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.menu-container {
+    max-width: 800px;
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.menu-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 10px 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.menu-card img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px 0 0 10px;
+}
+
+.menu-content {
+    padding: 20px;
+    flex: 1;
+}
+
+h2 {
+    margin: 0 0 10px;
+    color: #333;
+}
+
+p {
+    margin: 0 0 10px;
+    color: #666;
+}
+
+.price {
+    font-size: 18px;
+    color: #333;
+    font-weight: bold;
+}
+
+.order-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #ff6347;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.order-btn:hover {
+    background-color: #ff4500;
+}
+
+</style>
+
+
+<body>
+    <div class="menu-container">
+        <h1>Our Menu</h1>
+        <div class="menu-card">
+            <img src="burger.jpg" alt="Burger">
+            <div class="menu-content">
+                <h2>Classic Burger</h2>
+                <p>Juicy beef patty with lettuce, tomato, and our special sauce.</p>
+                <span class="price">$8.99</span>
+                <button class="order-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="pizza.jpg" alt="Pizza">
+            <div class="menu-content">
+                <h2>Margherita Pizza</h2>
+                <p>Classic Margherita with fresh mozzarella and basil.</p>
+                <span class="price">$12.99</span>
+                <button class="order-btn">Order Now</button>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="pasta.jpg" alt="Pasta">
+            <div class="menu-content">
+                <h2>Spaghetti Carbonara</h2>
+                <p>Rich and creamy spaghetti with pancetta and parmesan.</p>
+                <span class="price">$10.99</span>
+                <button class="order-btn">Order Now</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

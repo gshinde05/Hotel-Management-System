@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Special</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .menu {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+        .menu h1 {
+            text-align: center;
+        }
+        .categories {
+            list-style-type: none;
+            padding: 0;
+        }
+        .categories li {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+        .categories li:hover {
+            background-color: #f0f0f0;
+        }
+        .categories li.active {
+            font-weight: bold;
+            color: #ff4500;
+        }
+        .dishes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .dish {
+            flex: 1 0 45%;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .dish img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .dish h3 {
+            margin: 10px 0;
+        }
+        .dish p {
+            margin: 5px 0;
+        }
+        .add-button {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .add-button:hover {
+            background-color: #ff6347;
+        }
+        .total {
+            text-align: right;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0,0,0);
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h2 {
+            margin: 0;
+        }
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+        }
+        .modal-body {
+            margin: 20px 0;
+        }
+        .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-footer input[type="number"] {
+            width: 50px;
+            text-align: center;
+        }
+        .add-to-cart-button {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .add-to-cart-button:hover {
+            background-color: #ff6347;
+        }
+    </style>
+</head>
+<body>
+
+<div class="menu">
+    <h1>Today's Special</h1>
+    <div class="search">
+        <input type="text" id="search" placeholder="Search dishes...">
+    </div>
+    <ul class="categories">
+        <li class="active">Breakfast</li>
+        <li>Starters</li>
+        <li>Biryani</li>
+        <li>Tandoor</li>
+        <li>Beverages</li>
+    </ul>
+    <div class="dishes">
+        <div class="dish">
+            <img src="masala-dosa.jpg" alt="Masala Dosa with Sambar & Chatnee">
+            <h3>Masala Dosa with Sambar & Chatnee</h3>
+            <p>£16.00</p>
+            <button class="add-button" onclick="openModal('Masala Dosa with Sambar & Chatnee', 16)">ADD +</button>
+        </div>
+        <div class="dish">
+            <img src="puri-sabji.jpg" alt="Puri Sabji">
+            <h3>Puri Sabji</h3>
+            <p>£14.00</p>
+            <button class="add-button" onclick="openModal('Puri Sabji', 14)">ADD +</button>
+        </div>
+        <div class="dish">
+            <img src="poha.jpg" alt="Poha">
+            <h3>Poha</h3>
+            <p>£8.00</p>
+            <button class="add-button" onclick="openModal('Poha', 8)">ADD +</button>
+        </div>
+        <div class="dish">
+            <img src="omlet-salad.jpg" alt="Omlet Salad">
+            <h3>Omlet Salad</h3>
+            <p>£12.00</p>
+            <button class="add-button" onclick="openModal('Omlet Salad', 12)">ADD +</button>
+        </div>
+        <div class="dish">
+            <img src="bread-omlet.jpg" alt="Bread Omlet">
+            <h3>Bread Omlet</h3>
+            <p>£8.00 - £12.00</p>
+            <button class="add-button" onclick="openModal('Bread Omlet', 10)">ADD +</button>
+        </div>
+        <div class="dish">
+            <img src="milk-toast.jpg" alt="Milk Toast">
+            <h3>Milk Toast</h3>
+            <p>£12.00 £10.00</p>
+            <button class="add-button" onclick="openModal('Milk Toast', 10)">ADD +</button>
+        </div>
+    </div>
+    <div class="total">
+        Total: £<span id="total">0.00</span>
+    </div>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modal-title"></h2>
+            <span class="close" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <p id="modal-description"></p>
+            <p><strong>Additional Toppings</strong></p>
+            <label><input type="checkbox" value="4.5"> Anchovies (£4.50)</label><br>
+            <label><input type="checkbox" value="3.5"> Artichoke (£3.50)</label><br>
+            <label><input type="checkbox" value="2.8"> Banana Peppers (£2.80)</label>
+            <p><strong>Flavor</strong></p>
+            <label><input type="radio" name="flavor" value="0" checked> Dr Pepper (£0.00)</label><br>
+            <label><input type="radio" name="flavor" value="0"> Mountain Dew (£0.00)</label><br>
+            <label><input type="radio" name="flavor" value="0"> Mug Root Beer (£0.00)</label>
+            <p><strong>Special Note</strong></p>
+            <textarea id="special-note" rows="3" style="width: 100%;"></textarea>
+        </div>
+        <div class="modal-footer">
+            <input type="number" id="quantity" value="1" min="1">
+            <button class="add-to-cart-button" onclick="addToCartFromModal()">Add To Cart</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let total = 0;
+    let selectedPrice = 0;
+    let selectedItem = '';
+
+    function addToCart(price) {
+        total += price;
+        document.getElementById('total').textContent = total.toFixed(2);
+    }
+
+    function openModal(item, price) {
+        selectedItem = item;
+        selectedPrice = price;
+        document.getElementById('modal-title').textContent = item;
+        document.getElementById('modal-description').textContent = `Delicious ${item.toLowerCase()} for a full breakfast`;
+        document.getElementById('modal').style.display = 'block';
+    }
+
+    function closeModal() {
+        document.getElementById('modal').style.display = '

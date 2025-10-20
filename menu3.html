@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Special</title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Today's Special</h1>
+        <div class="menu">
+            <div class="sidebar">
+                <ul>
+                    <li>Breakfast</li>
+                    <li>Starters</li>
+                    <li>Biryani</li>
+                    <li>Tandoor</li>
+                    <li>Beverages</li>
+                </ul>
+            </div>
+            <div class="content">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search dishes...">
+                </div>
+                <div class="category">
+                    <h2>Breakfast</h2>
+                    <p>Start your day with our Delicious Breakfast menu.</p>
+                </div>
+                <div class="items">
+                    <div class="item-card" onclick="openModal('Puri Sabji', 14)">
+                        <img src="puri-sabji.jpg" alt="Puri Sabji">
+                        <h3>Puri Sabji</h3>
+                        <p>£14.00</p>
+                        <button>Add +</button>
+                    </div>
+                    <!-- Repeat similar blocks for other items -->
+                </div>
+            </div>
+        </div>
+        <div class="total">
+            <p>Total: £55.15</p>
+            <button>Continue</button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title"></h2>
+            <img id="modal-image" src="" alt="">
+            <p>Delicious puri sabji for a full breakfast</p>
+            <div class="additional-toppings">
+                <h3>Additional Toppings</h3>
+                <label><input type="checkbox" value="4.50"> Anchovies (£4.50)</label>
+                <label><input type="checkbox" value="3.50"> Artichoke (£3.50)</label>
+                <label><input type="checkbox" value="2.80"> Banana Peppers (£2.80)</label>
+            </div>
+            <div class="flavor">
+                <h3>Flavor</h3>
+                <label><input type="radio" name="flavor" value="Dr Pepper"> Dr Pepper (£0.00)</label>
+                <label><input type="radio" name="flavor" value="Mountain Dew"> Mountain Dew (£0.00)</label>
+                <label><input type="radio" name="flavor" value="Mug Root Beer"> Mug Root Beer (£0.00)</label>
+            </div>
+            <div class="special-note">
+                <h3>Special Note</h3>
+                <textarea placeholder="Special notes if any.. eg: Need extra sauce.."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                <span id="quantity">1</span>
+                <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                <button>Add To Cart</button>
+            </div>
+        </div>
+    </div>
+    <script>
+    function openModal(title, price) {
+    document.getElementById('modal-title').innerText = title;
+    document.getElementById('modal').style.display = 'block';
+    // Set other modal details as needed, e.g., image source
+}
+
+function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+}
+
+function increaseQuantity() {
+    let quantity = document.getElementById('quantity').innerText;
+    quantity = parseInt(quantity) + 1;
+    document.getElementById('quantity').innerText = quantity;
+}
+
+function decreaseQuantity() {
+    let quantity = document.getElementById('quantity').innerText;
+    if (quantity > 1) {
+        quantity = parseInt(quantity) - 1;
+        document.getElementById('quantity').innerText = quantity;
+    }
+}
+
+    </script>
+</body>
+</html>
